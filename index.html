@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كورة لايف - Koora Live - مباريات اليوم بث مباشر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f0f2f5;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --accent-color: #c8102e;
+            --accent-gradient: linear-gradient(135deg, #c8102e 0%, #a00d24 100%);
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+            --live-color: #22c55e;
+            --upcoming-color: #3b82f6;
+            --finished-color: #6b7280;
+            --gradient-hero: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent-color: #ef4444;
+            --accent-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            --border-color: #334155;
+            --shadow: 0 4px 20px rgba(0,0,0,0.3);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.4);
+            --live-color: #4ade80;
+            --upcoming-color: #60a5fa;
+            --finished-color: #9ca3af;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: var(--gradient-hero);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #1e3c72;
+            font-size: 1.2rem;
+        }
+
+        .logo-text { color: white; font-size: 1.5rem; font-weight: 800; }
+
+        .header-controls { display: flex; align-items: center; gap: 1rem; }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(20deg);
+        }
+
+        .ticker-container {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 0.8rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker {
+            display: flex;
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker span { padding: 0 2rem; }
+
+        .nav-section {
+            background: var(--bg-secondary);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .time-info {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .match-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 2px solid var(--border-color);
+        }
+
+        .tab-btn.active {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(200, 16, 46, 0.3);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--text-primary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+        }
+
+        .matches-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+
+        .match-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .match-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .match-card:hover::before { opacity: 1; }
+        .match-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+
+        .match-status-live .match-card::before {
+            opacity: 1;
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+        }
+
+        .match-teams {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .team-logo {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            transition: transform 0.3s ease;
+        }
+
+        .match-card:hover .team-logo { transform: scale(1.1); }
+
+        .team-name {
+            font-weight: 700;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .match-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 120px;
+        }
+
+        .match-score { font-size: 2rem; font-weight: 800; color: var(--text-primary); }
+        .match-time { font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; }
+
+        .match-status {
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .status-live { background: var(--live-color); animation: pulse 2s infinite; }
+        .status-upcoming { background: var(--upcoming-color); }
+        .status-finished { background: var(--finished-color); }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .match-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .detail-icon { font-size: 1rem; }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 900px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-header {
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-title { font-weight: 800; font-size: 1.1rem; }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .stream-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+
+        .stream-container iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+        }
+
+        .stream-info {
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .stream-quality { display: flex; gap: 0.5rem; }
+
+        .quality-btn {
+            padding: 0.4rem 1rem;
+            border: 2px solid var(--border-color);
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .quality-btn.active {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .live-stream-section { margin-top: 3rem; }
+
+        .stream-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 1.5rem;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .stream-controls {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .match-selector { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+        .stream-match-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .stream-match-btn.active {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .chat-sidebar {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 450px;
+        }
+
+        .chat-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3 { font-size: 1rem; margin: 0; }
+        .online-count { font-size: 0.8rem; color: var(--live-color); font-weight: 700; }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .message { display: flex; gap: 0.5rem; align-items: flex-start; }
+        .message .user { font-weight: 700; color: var(--accent-color); white-space: nowrap; }
+        .message .text { color: var(--text-primary); font-size: 0.9rem; }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-family: 'Cairo', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input input:focus { border-color: var(--accent-color); }
+
+        .chat-input button {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 20px;
+            background: var(--accent-gradient);
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input button:hover { transform: scale(1.05); }
+
+        .news-section { margin-top: 3rem; }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .news-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .news-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-hover); }
+
+        .news-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover .news-image { transform: scale(1.05); }
+
+        .news-image-container { overflow: hidden; position: relative; }
+
+        .news-category {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            background: var(--accent-gradient);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .news-content { padding: 1.2rem; }
+        .news-title { font-weight: 700; font-size: 1rem; line-height: 1.5; color: var(--text-primary); }
+        .news-date { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.5rem; }
+
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .footer-text { color: var(--text-secondary); font-size: 0.9rem; }
+        .footer-logo { font-weight: 800; font-size: 1.3rem; color: var(--text-primary); margin-bottom: 0.5rem; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 4px; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .live-dot {
+            width: 10px; height: 10px;
+            background: var(--live-color);
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 5px;
+            animation: blink 1.5s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 1rem; }
+            .match-teams { flex-direction: column; gap: 1rem; }
+            .team { flex-direction: row; gap: 1rem; }
+            .match-center { order: -1; }
+            .match-details { grid-template-columns: 1fr; }
+            .news-grid { grid-template-columns: 1fr; }
+            .modal-content { margin: 1rem; }
+            .stream-info { flex-direction: column; }
+            .stream-wrapper { grid-template-columns: 1fr; }
+            .chat-sidebar { height: 300px; }
+        }
+
+        .team-logo-fallback {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.2rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            transition: transform 0.3s ease;
+        }
+        .taawoun-bg { background: linear-gradient(135deg, #FFD700 0%, #000 100%); }
+        .ittihad-bg { background: linear-gradient(135deg, #000 0%, #FFD700 100%); }
+        .wydad-bg { background: linear-gradient(135deg, #D70036 0%, #fff 50%, #D70036 100%); }
+        .nassr-bg { background: linear-gradient(135deg, #FFDF00 0%, #000 100%); }
+        .ahli-bg { background: linear-gradient(135deg, #00A86B 0%, #fff 100%); }
+        .atletico-bg { background: linear-gradient(135deg, #cb3524 0%, #fff 50%, #cb3524 100%); }
+        .arsenal-bg { background: linear-gradient(135deg, #ef0107 0%, #fff 100%); }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">KL</div>
+                <span class="logo-text">كورة لايف</span>
+            </a>
+            <div class="header-controls">
+                <button class="theme-toggle" onclick="toggleTheme()" title="تبديل الوضع">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="ticker-container">
+        <div class="ticker">
+            <span>🔴 جارية الآن: التعاون 0-2 الاتحاد | دوري روشن السعودي</span>
+            <span>⚽ بعد قليل: الوداد vs يعقوب المنصور | 09:00 PM</span>
+            <span>⚽ الليلة: النصر vs الأهلي | 10:00 PM | SSC Sport</span>
+            <span>🏆 دوري أبطال أوروبا: أتلتيكو مدريد vs أرسنال | 11:00 PM</span>
+            <span>📺 جميع المباريات مباشرة على كورة لايف</span>
+        </div>
+    </div>
+
+    <section class="nav-section">
+        <div class="nav-container">
+            <div class="time-info">
+                <span id="current-time"></span> - بتوقيت الرياض
+            </div>
+            <div class="match-tabs">
+                <button class="tab-btn" onclick="switchTab('yesterday')">مباريات الأمس</button>
+                <button class="tab-btn active" onclick="switchTab('today')">مباريات اليوم</button>
+                <button class="tab-btn" onclick="switchTab('tomorrow')">مباريات الغد</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-container">
+        <h2 class="section-title">جدول المباريات</h2>
+
+        <div class="matches-grid" id="matches-container">
+            <div class="match-card match-status-live" onclick="openStream('التعاون vs الاتحاد', 'https://www.youtube.com/embed/live_stream?channel=UC4R8DWoMoI7CAwX8_LjQHig')">
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/e/e1/Al-Taawoun_FC_logo.png" alt="التعاون" class="team-logo" onerror="this.parentElement.querySelector('.team-logo-fallback').style.display='flex'; this.style.display='none';">
+                        <div class="team-logo-fallback taawoun-bg" style="display:none">ت</div>
+                        <span class="team-name">التعاون</span>
+                    </div>
+                    <div class="match-center">
+                        <div class="match-score">0 - 2</div>
+                        <div class="match-time">ثمانية 2</div>
+                        <span class="match-status status-live">جارية الآن <span class="live-dot"></span></span>
+                    </div>
+                    <div class="team">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/Al-Ittihad_logo.png" alt="الاتحاد" class="team-logo" onerror="this.parentElement.querySelector('.team-logo-fallback').style.display='flex'; this.style.display='none';">
+                        <div class="team-logo-fallback ittihad-bg" style="display:none">ع</div>
+                        <span class="team-name">الاتحاد</span>
+                    </div>
+                </div>
+                <div class="match-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">🏆</span>
+                        <span>دوري روشن السعودي</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">🎙️</span>
+                        <span>عبدالله الحربي</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">📺</span>
+                        <span>SSC Sport</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card" onclick="openStream('الوداد الرياضي vs يعقوب المنصور', 'https://www.youtube.com/embed/live_stream?channel=UC4R8DWoMoI7CAwX8_LjQHig')">
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Wydad_AC.png" alt="الوداد" class="team-logo" onerror="this.parentElement.querySelector('.team-logo-fallback').style.display='flex'; this.style.display='none';">
+                        <div class="team-logo-fallback wydad-bg" style="display:none">و</div>
+                        <span class="team-name">الوداد الرياضي</span>
+                    </div>
+                    <div class="match-center">
+                        <div class="match-score">-</div>
+                        <div class="match-time">09:00 PM</div>
+                        <span class="match-status status-upcoming">بعد قليل</span>
+                    </div>
+                    <div class="team">
+                        <span class="team-name">يعقوب المنصور</span>
+                    </div>
+                </div>
+                <div class="match-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">🏆</span>
+                        <span>البطولة الوطنية المغربية</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">🎙️</span>
+                        <span>محمد فضلاوي</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">📺</span>
+                        <span>المغربية الرياضية</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card" onclick="openStream('النصر vs الأهلي', 'https://www.youtube.com/embed/live_stream?channel=UC4R8DWoMoI7CAwX8_LjQHig')">
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/2/21/Al-Nassr_FC_Logo.svg" alt="النصر" class="team-logo" onerror="this.parentElement.querySelector('.team-logo-fallback').style.display='flex'; this.style.display='none';">
+                        <div class="team-logo-fallback nassr-bg" style="display:none">ن</div>
+                        <span class="team-name">النصر</span>
+                    </div>
+                    <div class="match-center">
+                        <div class="match-score">-</div>
+                        <div class="match-time">10:00 PM</div>
+                        <span class="match-status status-upcoming">لم تبدأ بعد</span>
+                    </div>
+                    <div class="team">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/1/11/Al-Ahli_Saudi_FC_logo.svg" alt="الأهلي" class="team-logo" onerror="this.parentElement.querySelector('.team-logo-fallback').style.display='flex'; this.style.display='none';">
+                        <div class="team-logo-fallback ahli-bg" style="display:none">أ</div>
+                        <span class="team-name">الأهلي</span>
+                    </div>
+                </div>
+                <div class="match-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">🏆</span>
+                        <span>دوري روشن السعودي</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">🎙️</span>
+                        <span>فارس عوض</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">📺</span>
+                        <span>SSC Sport 1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-card" onclick="openStream('أتلتيكو مدريد vs أرسنال', 'https://www.youtube.com/embed/live_stream?channel=UC4R8DWoMoI7CAwX8_LjQHig')">
+                <div class="match-teams">
+                    <div class="team">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/f/f4/Atletico_Madrid_2017_logo.svg" alt="أتلتيكو مدريد" class="team-logo" onerror="this.parentElement.querySelector('.team-logo-fallback').style.display='flex'; this.style.display='none';">
+                        <div class="team-logo-fallback atletico-bg" style="display:none">أم</div>
+                        <span class="team-name">أتلتيكو مدريد</span>
+                    </div>
+                    <div class="match-center">
+                        <div class="match-score">-</div>
+                        <div class="match-time">11:00 PM</div>
+                        <span class="match-status status-upcoming">لم تبدأ بعد</span>
+                    </div>
+                    <div class="team">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="أرسنال" class="team-logo" onerror="this.parentElement.querySelector('.team-logo-fallback').style.display='flex'; this.style.display='none';">
+                        <div class="team-logo-fallback arsenal-bg" style="display:none">آ</div>
+                        <span class="team-name">أرسنال</span>
+                    </div>
+                </div>
+                <div class="match-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">🏆</span>
+                        <span>دوري أبطال أوروبا</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">🎙️</span>
+                        <span>حفيظ دراجي</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-icon">📺</span>
+                        <span>beIN SPORTS 1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="live-stream-section" id="liveStream">
+            <h2 class="section-title">البث المباشر</h2>
+            <div class="stream-wrapper">
+                <div class="stream-main">
+                    <div class="video-container">
+                        <iframe id="mainStream" src="https://www.youtube.com/embed/live_stream?channel=UC4R8DWoMoI7CAwX8_LjQHig" allowfullscreen></iframe>
+                    </div>
+                    <div class="stream-controls">
+                        <div class="match-selector">
+                            <button class="stream-match-btn active" onclick="changeStream('https://www.youtube.com/embed/live_stream?channel=UC4R8DWoMoI7CAwX8_LjQHig', 'مباراة التعاون vs الاتحاد')">
+                                <span class="live-dot"></span>
+                                التعاون vs الاتحاد
+                            </button>
+                            <button class="stream-match-btn" onclick="changeStream('https://www.youtube.com/embed/live_stream?channel=UC4R8DWoMoI7CAwX8_LjQHig', 'مباراة النصر vs الأهلي')">
+                                <span class="live-dot" style="background: var(--upcoming-color);"></span>
+                                النصر vs الأهلي
+                            </button>
+                        </div>
+                        <div class="stream-options">
+                            <button class="quality-btn active">HD</button>
+                            <button class="quality-btn">SD</button>
+                            <button class="quality-btn">LOW</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-sidebar">
+                    <div class="chat-header">
+                        <h3>دردشة المباراة</h3>
+                        <span class="online-count">1,245 متصل</span>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message">
+                            <span class="user">أحمد:</span>
+                            <span class="text">هدف رائع! 🔥</span>
+                        </div>
+                        <div class="message">
+                            <span class="user">محمد:</span>
+                            <span class="text">يا رب الفوز للاتحاد 💛</span>
+                        </div>
+                        <div class="message">
+                            <span class="user">خالد:</span>
+                            <span class="text">التعليق رائع من عبدالله الحربي</span>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="اكتب رسالة..." id="chatInput">
+                        <button onclick="sendMessage()">إرسال</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="news-section">
+            <h2 class="section-title">آخر الأخبار</h2>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-image-container">
+                        <img src="https://www.sportsnet.ca/wp-content/uploads/2019/03/Zinedine-Zidane.jpg" alt="زيدان" class="news-image">
+                        <span class="news-category">أخبار عالمية</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">زيدان يلمّح إلى عودته القريبة للتدريب ويثير التكهنات حول وجهته القادمة</h3>
+                        <div class="news-date">منذ ساعتين</div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image-container">
+                        <img src="https://imageio.forbes.com/specials-images/imageserve/691ce15f181746720c297320/0x0.jpg" alt="قصص رومانسية" class="news-image">
+                        <span class="news-category">رياضة</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">عندما يسكن الحب مدرجات الكرة: قصص رومانسية تشعل حياة النجوم</h3>
+                        <div class="news-date">منذ 3 ساعات</div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image-container">
+                        <img src="https://statics-maker.llt-services.com/lev/images/2023/07/07/xlarge/a87b16c9-8f5a-426e-8cb2-3e4fc513d579.jpg" alt="ليفانتي" class="news-image">
+                        <span class="news-category">انتقالات</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">ليفانتي يحسم موقفه من رحيل نجمه الكاميروني إيتا إيونج</h3>
+                        <div class="news-date">منذ 5 ساعات</div>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <div class="news-image-container">
+                        <img src="https://static01.nyt.com/athletic/uploads/wp/2024/08/15023543/GettyImages-2166176955-scaled.jpg" alt="ريال مدريد" class="news-image">
+                        <span class="news-category">الدوري الإسباني</span>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">ريال مدريد يفقد بريقه الهجومي.. ومبابي يتحول إلى مرآة لأزمة الفريق</h3>
+                        <div class="news-date">منذ 6 ساعات</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="streamModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">بث مباشر</h3>
+                <button class="modal-close" onclick="closeStream()">×</button>
+            </div>
+            <div class="stream-container">
+                <iframe id="streamFrame" src="" allowfullscreen></iframe>
+            </div>
+            <div class="stream-info">
+                <div class="stream-quality">
+                    <button class="quality-btn active">HD</button>
+                    <button class="quality-btn">SD</button>
+                    <button class="quality-btn">LOW</button>
+                </div>
+                <span style="color: var(--text-secondary); font-size: 0.85rem;">
+                    <span class="live-dot"></span> بث حي
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-logo">كورة لايف ©</div>
+        <div class="footer-text">
+            جميع الحقوق محفوظة | كورة لايف - Koora Live - مباريات اليوم بث مباشر
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        function updateTime() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            document.getElementById('current-time').textContent = now.toLocaleDateString('ar-SA', options);
+        }
+        updateTime();
+        setInterval(updateTime, 60000);
+
+        function switchTab(tab) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            const cards = document.querySelectorAll('.match-card');
+            cards.forEach((card, index) => {
+                card.style.animation = 'none';
+                setTimeout(() => {
+                    card.style.animation = `fadeInUp 0.5s ease forwards`;
+                    card.style.animationDelay = `${index * 0.1}s`;
+                }, 10);
+            });
+        }
+
+        function openStream(title, url) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('streamFrame').src = url;
+            document.getElementById('streamModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeStream() {
+            document.getElementById('streamModal').classList.remove('active');
+            document.getElementById('streamFrame').src = '';
+            document.body.style.overflow = '';
+        }
+
+        function changeStream(url, title) {
+            document.getElementById('mainStream').src = url;
+            document.querySelectorAll('.stream-match-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (message) {
+                const chatMessages = document.getElementById('chatMessages');
+                const newMessage = document.createElement('div');
+                newMessage.className = 'message';
+                newMessage.innerHTML = `
+                    <span class="user">أنت:</span>
+                    <span class="text">${message}</span>
+                `;
+                chatMessages.appendChild(newMessage);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+                input.value = '';
+            }
+        }
+
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        document.getElementById('streamModal').addEventListener('click', function(e) {
+            if (e.target === this) closeStream();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeStream();
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.match-card, .news-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
